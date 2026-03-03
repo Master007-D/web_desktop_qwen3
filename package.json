@@ -1,0 +1,78 @@
+{
+  "name": "vite-react-typescript-starter",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "nodemon",
+    "dev:client": "vite",
+    "setup:robotjs": "echo Please see README.md for Windows build tools and robotjs notes; npx puppeteer browsers install chrome",
+    "test": "vitest",
+    "build": "vite build && tsc -p tsconfig.node.json",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "electron:dev": "npm run build:electron && concurrently \"npm run dev\" \"npm run electron\"",
+    "electron": "cross-env ELECTRON_DEV=true electron .",
+    "electron:build": "npm run build && npm run build:electron && electron-builder",
+    "electron:package": "electron-builder --dir"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.4",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "fs-extra": "^11.3.2",
+    "lucide-react": "^0.344.0",
+    "open": "^10.2.0",
+    "puppeteer": "^24.24.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "robotjs": "^0.6.0",
+    "ws": "^8.18.3"
+  },
+  "main": "dist/electron/main.js",
+  "build": {
+    "appId": "com.desktop.qwen3",
+    "productName": "AI Desktop Assistant",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.4",
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^24.7.1",
+    "@types/puppeteer": "^5.4.7",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.18",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^38.4.0",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9.9.1",
+    "eslint-plugin-react-hooks": "^5.1.0-rc.0",
+    "eslint-plugin-react-refresh": "^0.4.11",
+    "globals": "^15.9.0",
+    "nodemon": "^3.1.10",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.5.3",
+    "typescript-eslint": "^8.3.0",
+    "vite": "^7.1.9",
+    "vitest": "^1.6.1"
+  }
+}
